@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorteio de Fim de Ano - RH DM9</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Decoração -->
+  <div class="neve" id="neve" aria-hidden="true"></div>
+  <svg class="guirlanda" id="guirlanda" aria-hidden="true"></svg>
+  <svg class="bola bola-esq" viewBox="0 0 60 80" aria-hidden="true"><use href="#bola-vermelha"/></svg>
+  <svg class="bola bola-dir" viewBox="0 0 60 80" aria-hidden="true"><use href="#bola-dourada"/></svg>
+  <svg class="bola bola-inf-esq" viewBox="0 0 60 80" aria-hidden="true"><use href="#bola-dourada"/></svg>
+  <svg class="bola bola-inf-dir" viewBox="0 0 60 80" aria-hidden="true"><use href="#bola-vermelha"/></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="g-vermelho" cx="35%" cy="30%"><stop offset="0" stop-color="#f0656b"/><stop offset=".5" stop-color="#b3202a"/><stop offset="1" stop-color="#5c0d13"/></radialGradient>
+      <radialGradient id="g-dourado" cx="35%" cy="30%"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#6d5511"/></radialGradient>
+      <symbol id="bola-vermelha" viewBox="0 0 60 80">
+        <path d="M30 0v14" stroke="#d4af37" stroke-width="1.5"/><rect x="24" y="13" width="12" height="8" rx="2" fill="#d4af37"/><circle cx="30" cy="48" r="28" fill="url(#g-vermelho)"/>
+      </symbol>
+      <symbol id="bola-dourada" viewBox="0 0 60 80">
+        <path d="M30 0v14" stroke="#d4af37" stroke-width="1.5"/><rect x="24" y="13" width="12" height="8" rx="2" fill="#f3c623"/><circle cx="30" cy="48" r="28" fill="url(#g-dourado)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="topo">
+    <div class="logo">
+      <img src="./assets/logo-dm9.png" alt="DM9" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span class="logo-texto" hidden>DM9</span>
+    </div>
+    <div class="evento card">
+      <span class="rotulo">EVENTO</span>
+      <strong>22 De Dezembro De 2026</strong>
+    </div>
+    <button class="botao-som" id="botao-som" type="button">SOM LIGADO</button>
+  </header>
+
+  <main class="painel">
+    <section class="coluna-sorteio" aria-label="Sorteador">
+      <div class="card total">
+        <span class="rotulo">TOTAL DE PARTICIPANTES</span>
+        <strong id="total">0</strong>
+        <span class="total-detalhe" id="total-detalhe"></span>
+      </div>
+
+      <div class="card sorteador" id="sorteador">
+        <h1>SORTEIO DE FIM DE ANO</h1>
+        <div class="roleta" id="roleta" aria-hidden="true">
+          <span class="roleta-vizinho" id="nome-anterior"></span>
+          <span class="roleta-nome" id="nome-atual">Boa sorte!</span>
+          <span class="roleta-vizinho" id="nome-proximo"></span>
+        </div>
+        <p class="so-leitor" id="anuncio" role="status"></p>
+        <button class="botao-sortear" id="botao-sortear" type="button">INICIAR SORTEIO</button>
+      </div>
+
+      <div class="card ganhadores">
+        <div class="ganhadores-topo">
+          <h2>GANHADORES</h2>
+          <button class="botao-resetar" id="botao-resetar" type="button">Resetar sorteio</button>
+        </div>
+        <ol id="lista-ganhadores"></ol>
+        <p class="vazio" id="sem-ganhadores">Os nomes sorteados aparecem aqui.</p>
+      </div>
+    </section>
+
+    <section class="card coluna-lista" aria-labelledby="titulo-lista">
+      <div class="lista-topo">
+        <h2 id="titulo-lista"><span aria-hidden="true">★</span> PARTICIPANTES DO SORTEIO</h2>
+        <input id="busca" type="search" placeholder="Buscar nome ou setor" aria-label="Buscar participante" autocomplete="off">
+      </div>
+      <ul class="grade" id="grade"></ul>
+      <p class="vazio" id="sem-resultado" hidden></p>
+    </section>
+  </main>
+
+  <dialog class="card" id="dialogo-reset">
+    <h2>Resetar o sorteio?</h2>
+    <p>A lista de ganhadores será apagada e todos voltam a concorrer.</p>
+    <form method="dialog">
+      <button class="botao-resetar" value="cancelar" autofocus>Cancelar</button>
+      <button class="botao-som" value="resetar">Resetar sorteio</button>
+    </form>
+  </dialog>
+
+  <canvas class="confete" id="confete" aria-hidden="true"></canvas>
+
+  <script src="js/participantes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
