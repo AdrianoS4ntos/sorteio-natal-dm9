@@ -8,83 +8,121 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Decoração -->
-  <div class="neve" id="neve" aria-hidden="true"></div>
-  <svg class="guirlanda" id="guirlanda" aria-hidden="true"></svg>
-  <svg class="bola bola-esq" viewBox="0 0 60 80" aria-hidden="true"><use href="#bola-vermelha"/></svg>
-  <svg class="bola bola-dir" viewBox="0 0 60 80" aria-hidden="true"><use href="#bola-dourada"/></svg>
-  <svg class="bola bola-inf-esq" viewBox="0 0 60 80" aria-hidden="true"><use href="#bola-dourada"/></svg>
-  <svg class="bola bola-inf-dir" viewBox="0 0 60 80" aria-hidden="true"><use href="#bola-vermelha"/></svg>
+  <!-- Desenhos reutilizados na página -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <radialGradient id="g-vermelho" cx="35%" cy="30%"><stop offset="0" stop-color="#f0656b"/><stop offset=".5" stop-color="#b3202a"/><stop offset="1" stop-color="#5c0d13"/></radialGradient>
-      <radialGradient id="g-dourado" cx="35%" cy="30%"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#6d5511"/></radialGradient>
-      <symbol id="bola-vermelha" viewBox="0 0 60 80">
-        <path d="M30 0v14" stroke="#d4af37" stroke-width="1.5"/><rect x="24" y="13" width="12" height="8" rx="2" fill="#d4af37"/><circle cx="30" cy="48" r="28" fill="url(#g-vermelho)"/>
-      </symbol>
-      <symbol id="bola-dourada" viewBox="0 0 60 80">
-        <path d="M30 0v14" stroke="#d4af37" stroke-width="1.5"/><rect x="24" y="13" width="12" height="8" rx="2" fill="#f3c623"/><circle cx="30" cy="48" r="28" fill="url(#g-dourado)"/>
-      </symbol>
+      <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".28" stop-color="#d4af37"/><stop offset=".5" stop-color="#f3dc8f"/><stop offset=".75" stop-color="#b5944e"/><stop offset="1" stop-color="#7a5f26"/></linearGradient>
+      <linearGradient id="ouro-vertical" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9ecc2"/><stop offset=".45" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6b2c"/></linearGradient>
+      <radialGradient id="disco"><stop offset="0" stop-color="#1c1a17"/><stop offset=".7" stop-color="#111114"/><stop offset="1" stop-color="#0a0a0c"/></radialGradient>
     </defs>
+    <symbol id="medalhao" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="196" fill="none" stroke="#c8a96a" stroke-opacity=".35"/>
+      <circle cx="200" cy="200" r="184" fill="url(#disco)" stroke="url(#ouro)" stroke-width="5"/>
+      <circle cx="200" cy="200" r="172" fill="none" stroke="#c8a96a" stroke-width="6" stroke-dasharray="1 8.006" stroke-opacity=".55"/>
+      <circle cx="200" cy="200" r="160" fill="none" stroke="#c8a96a" stroke-opacity=".4"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#c8a96a" stroke-opacity=".18"/>
+    </symbol>
+    <symbol id="trofeu" viewBox="0 0 100 120">
+      <g fill="none" stroke="url(#ouro)" stroke-width="3.4" stroke-linecap="round">
+        <path d="M30 22h-9c-.5 12 4.5 20 13 23"/><path d="M70 22h9c.5 12-4.5 20-13 23"/>
+      </g>
+      <path fill="url(#ouro)" d="M28 14h44v16c0 17-9.6 28.5-22 31-12.4-2.5-22-14-22-31z"/>
+      <path fill="#fff6d8" opacity=".35" d="M33 18h5v13c0 9 2.8 16 7 21-7-3.4-12-11-12-21z"/>
+      <path fill="url(#ouro-vertical)" d="M45.5 61h9l1.8 15h-12.6z"/>
+      <path fill="url(#ouro)" d="M37 76h26l2 8H35zM29 86h42v8H29z"/>
+      <path fill="#0d0d11" opacity=".75" d="m50 25 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>
+      <g fill="#f3c623"><path d="m50 1.5 1.3 2.8 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z"/><circle cx="36" cy="6" r="1.1" opacity=".7"/><circle cx="64" cy="6" r="1.1" opacity=".7"/></g>
+    </symbol>
   </svg>
 
   <header class="topo">
     <div class="logo">
       <img src="./assets/logo-dm9.png" alt="DM9" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-      <span class="logo-texto" hidden>DM9</span>
+      <strong hidden>DM9</strong>
+      <span>SORTEIO FIM DE ANO • DM9</span>
     </div>
-    <div class="evento card">
-      <span class="rotulo">EVENTO</span>
-      <strong>22 De Dezembro De 2026</strong>
+    <p class="data">22 DE DEZEMBRO DE 2026</p>
+    <div class="acoes">
+      <button class="botao-som" id="botao-som" type="button">SOM LIGADO</button>
+      <button class="engrenagem" id="botao-gerenciar" type="button" aria-label="Gerenciar participantes" title="Gerenciar participantes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="engrenagem" id="tela-cheia" type="button" aria-label="Tela cheia" title="Tela cheia (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="expandir" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="recolher" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+      </button>
+      <span class="total" id="total"></span>
     </div>
-    <button class="botao-som" id="botao-som" type="button">SOM LIGADO</button>
   </header>
 
-  <main class="painel">
-    <section class="coluna-sorteio" aria-label="Sorteador">
-      <div class="card total">
-        <span class="rotulo">TOTAL DE PARTICIPANTES</span>
-        <strong id="total">0</strong>
-        <span class="total-detalhe" id="total-detalhe"></span>
-      </div>
-
-      <div class="card sorteador" id="sorteador">
-        <h1>SORTEIO DE FIM DE ANO</h1>
-        <div class="roleta" id="roleta" aria-hidden="true">
-          <span class="roleta-vizinho" id="nome-anterior"></span>
-          <span class="roleta-nome" id="nome-atual">Boa sorte!</span>
-          <span class="roleta-vizinho" id="nome-proximo"></span>
+  <main>
+    <!-- Tela 1: capa -->
+    <section class="tela capa" id="tela-capa" aria-label="Capa">
+      <div class="palco">
+        <div class="emblema" aria-hidden="true">
+          <div class="brilho"></div>
+          <svg class="aro"><use href="#medalhao"/></svg>
+          <svg class="trofeu"><use href="#trofeu"/></svg>
         </div>
-        <p class="so-leitor" id="anuncio" role="status"></p>
-        <button class="botao-sortear" id="botao-sortear" type="button">INICIAR SORTEIO</button>
       </div>
-
-      <div class="card ganhadores">
-        <div class="ganhadores-topo">
-          <h2>GANHADORES</h2>
-          <button class="botao-resetar" id="botao-resetar" type="button">Resetar sorteio</button>
-        </div>
-        <ol id="lista-ganhadores"></ol>
-        <p class="vazio" id="sem-ganhadores">Os nomes sorteados aparecem aqui.</p>
+      <p class="chamada">CONFRATERNIZAÇÃO DM9</p>
+      <h1>SORTEIO FIM DE ANO</h1>
+      <p class="subtitulo">DM9 <span>•</span> CELEBRAÇÃO 2026</p>
+      <div class="capa-acao">
+        <p id="espera">Aguardando definição dos participantes pelo RH</p>
+        <button class="botao-ouro" id="iniciar" type="button" hidden>INICIAR APRESENTAÇÃO →</button>
       </div>
     </section>
 
-    <section class="card coluna-lista" aria-labelledby="titulo-lista">
-      <div class="lista-topo">
-        <h2 id="titulo-lista"><span aria-hidden="true">★</span> PARTICIPANTES DO SORTEIO</h2>
-        <input id="busca" type="search" placeholder="Buscar nome ou setor" aria-label="Buscar participante" autocomplete="off">
+    <!-- Tela 2: carrossel 3D -->
+    <section class="tela carrossel" id="tela-carrossel" aria-label="Carrossel de participantes" hidden></section>
+
+    <!-- Tela 3: todos os participantes -->
+    <section class="tela todos" id="tela-grade" aria-labelledby="titulo-grade" hidden>
+      <div class="todos-topo">
+        <h2 id="titulo-grade">TODOS OS PARTICIPANTES</h2>
+        <input id="busca" type="search" placeholder="Buscar participante..." aria-label="Buscar participante" autocomplete="off">
       </div>
       <ul class="grade" id="grade"></ul>
-      <p class="vazio" id="sem-resultado" hidden></p>
+      <p class="aviso" id="aviso" hidden>Nenhum participante encontrado.</p>
+      <div class="ganhadores" id="ganhadores" hidden>
+        <h3>★ GANHADORES</h3>
+        <ol id="lista-ganhadores"></ol>
+      </div>
     </section>
   </main>
 
-  <dialog class="card" id="dialogo-reset">
-    <h2>Resetar o sorteio?</h2>
-    <p>A lista de ganhadores será apagada e todos voltam a concorrer.</p>
+  <nav class="pilula" id="controles" aria-label="Controles da apresentação" hidden>
+    <button id="inicio" type="button">INÍCIO</button>
+    <button class="so-carrossel" id="anterior" type="button">← ANTERIOR</button>
+    <span class="pontos so-carrossel" id="pontos" aria-hidden="true"></span>
+    <button class="so-carrossel" id="proximo" type="button">PRÓXIMO →</button>
+    <button class="so-carrossel" id="auto-play" type="button" aria-pressed="false"></button>
+    <button class="so-carrossel embaralhar" type="button">⇄ EMBARALHAR</button>
+    <button id="ver-todos" type="button"></button>
+  </nav>
+
+  <dialog class="gerenciar" id="gerenciar" aria-labelledby="gerenciar-titulo">
     <form method="dialog">
-      <button class="botao-resetar" value="cancelar" autofocus>Cancelar</button>
-      <button class="botao-som" value="resetar">Resetar sorteio</button>
+      <h2 id="gerenciar-titulo">Gerenciar Participantes (RH)</h2>
+      <label for="nomes">Cole um nome por linha, direto do Excel ou do WhatsApp. O setor é opcional: Nome; Setor</label>
+      <textarea id="nomes" spellcheck="false" autocomplete="off" aria-describedby="resumo"></textarea>
+      <p id="resumo" role="status"></p>
+      <div class="extras">
+        <button class="botao-texto" id="usar-arquivo" type="button">Voltar para a lista do arquivo</button>
+        <button class="botao-texto embaralhar" type="button">⇄ Embaralhar ordem</button>
+        <button class="botao-texto" id="limpar-ganhadores" type="button">Limpar ganhadores</button>
+      </div>
+      <button class="botao-contorno">Cancelar</button>
+      <button class="botao-ouro" id="atualizar-painel" type="button">Atualizar Painel</button>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo">
+    <form method="dialog">
+      <h2 id="dialogo-titulo"></h2>
+      <p id="dialogo-texto"></p>
+      <button class="botao-contorno" id="dialogo-nao" value="nao">Cancelar</button>
+      <button class="botao-ouro" id="dialogo-sim" value="sim"></button>
     </form>
   </dialog>
 
