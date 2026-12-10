@@ -6,7 +6,7 @@ Apresentação dos participantes elegíveis para o evento de 22 de dezembro de 2
 
 O header (logo, data, som, engrenagem, tela cheia e total) aparece em todas. Só uma tela fica visível por vez, e a troca é feita por `irPara()` em `js/app.js`.
 
-1. **Capa** (`#tela-capa`): troféu dourado, título "SORTEIO FIM DE ANO" e subtítulo "DM9 • CELEBRAÇÃO 2026". Só avança se houver participantes. Com a lista vazia, mostra "Aguardando definição dos participantes pelo RH".
+1. **Capa** (`#tela-capa`): emblema "DM" com troféu de 9 vazado (formando DM9), título "SORTEIO FIM DE ANO" e subtítulo "DM9 • CELEBRAÇÃO 2026". Só avança se houver participantes. Com a lista vazia, mostra "Aguardando definição dos participantes pelo RH".
 2. **Carrossel 3D** (`#tela-carrossel`): um participante em foco e os vizinhos nas laterais. Só até 5 cartões existem na página por vez.
 3. **Ver todos** (`#tela-grade`): todos os participantes em uma tela, com busca e lista de ganhadores. Clicar em um cartão o abre no carrossel.
 
