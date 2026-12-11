@@ -103,7 +103,9 @@ main { flex: 1; min-height: 0; display: flex; overflow-x: clip; view-transition-
 @keyframes entrar { from { opacity: 0; transform: scale(.96); } }
 
 /* ---------- Tela 1: capa ---------- */
-.capa { padding: 1.4rem 2rem 2.2rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.capa { isolation: isolate; padding: 1.4rem 2rem 2.2rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* Luz parada atrás do emblema. */
+.capa::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 55% 45% at 50% 38%, rgba(245, 197, 24, .12), transparent 70%); }
 .palco { flex: 1; min-height: 0; align-self: stretch; container-type: size; display: grid; place-items: center; }
 .emblema { position: relative; width: min(92cqh, 60cqw); aspect-ratio: 1; }
 .emblema > * { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -124,6 +126,8 @@ main { flex: 1; min-height: 0; display: flex; overflow-x: clip; view-transition-
   color: transparent;
 }
 .subtitulo { font-size: 1.15rem; letter-spacing: .45em; color: var(--texto); }
+/* Filete que acende no centro e some nas pontas. */
+.subtitulo::before { content: ""; display: block; width: min(30rem, 80vw); height: 1px; margin: .3rem auto 1rem; background: linear-gradient(90deg, transparent, rgba(181, 148, 78, .5) 22%, #f7e7b4 50%, rgba(181, 148, 78, .5) 78%, transparent); box-shadow: 0 0 .6rem rgba(245, 197, 24, .25); }
 .subtitulo span { color: var(--ouro); }
 .capa-acao { min-height: 3.6rem; margin-top: 1.8rem; display: grid; place-items: center; }
 .capa-acao p { font-size: 1.05rem; letter-spacing: .04em; color: var(--texto-suave); }
@@ -145,11 +149,20 @@ main { flex: 1; min-height: 0; display: flex; overflow-x: clip; view-transition-
   will-change: transform, opacity;
 }
 .cartao {
-  border: 1px solid var(--borda);
-  background: linear-gradient(165deg, #1b1a1d, var(--cartao) 40%, #0e0e11);
-  transition: transform .8s cubic-bezier(.22, .8, .24, 1), opacity .8s;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .11);
+  background: linear-gradient(160deg, #242429, #161619 60%);
+  transition: transform .8s cubic-bezier(.22, .8, .24, 1), opacity .8s, rotate .7s cubic-bezier(.2, .7, .2, 1);
 }
-.cartao[data-pos="0"] { z-index: 3; border-color: var(--borda-forte); box-shadow: inset 0 1px 0 rgba(243, 227, 181, .12); }
+.cartao[data-pos="0"] { z-index: 3; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+/* Seguindo o mouse (js/app.js): a inclinação usa rotate, separada do transform que posiciona o cartão. */
+.cartao.inclinado { transition: transform .8s cubic-bezier(.22, .8, .24, 1), opacity .8s, rotate .15s linear; }
+/* Spotlight dourado e reflexo metálico, atrás do conteúdo. Só aparecem com o mouse sobre o cartão central. */
+.cartao::before, .cartao::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.cartao::before { background: radial-gradient(24em circle at var(--mx, 50%) var(--my, 35%), rgba(245, 197, 24, .16), transparent 65%); }
+.cartao::after { background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .5) 50%, transparent 62%) calc(50% - var(--px, 0) * 40%) 0 / 260% 100% no-repeat; mix-blend-mode: overlay; }
+.cartao.inclinado::before { opacity: 1; }
+.cartao.inclinado::after { opacity: .35; }
 .cartao[data-pos="1"], .cartao[data-pos="-1"] { z-index: 2; opacity: .32; }
 /* Suspense: o conteúdo dos laterais fica ilegível, mas o contorno do cartão continua nítido para dar profundidade. */
 .cartao[data-pos="1"] .cartao-dados > *, .cartao[data-pos="-1"] .cartao-dados > * { filter: blur(1rem); opacity: .55; }
@@ -172,7 +185,7 @@ main { flex: 1; min-height: 0; display: flex; overflow-x: clip; view-transition-
 .cartao-dados strong.longo { font-size: 2.8em; }
 .cartao-dados .setor { font-size: 1.2em; letter-spacing: .28em; text-transform: uppercase; color: var(--texto-suave); }
 .cartao-dados .selo { padding: .45em 1.4em .5em; font-size: .95em; font-weight: 600; letter-spacing: .22em; border: 1px solid var(--borda); border-radius: 999px; color: var(--ouro-texto); }
-.cartao.ganhou { border: 2px solid var(--ouro-claro) !important; background: radial-gradient(120% 70% at 50% 0, rgba(243, 198, 35, .28), transparent 70%), linear-gradient(165deg, #2a2314, #131317 55%) !important; }
+.cartao.ganhou { border: 1.5px solid rgba(245, 197, 24, .55); background: linear-gradient(160deg, #2e2915, #18181b 65%); box-shadow: inset 0 1px 0 rgba(245, 197, 24, .3); }
 .cartao.ganhou .cartao-dados::before { border-color: rgba(243, 198, 35, .45); }
 .cartao.ganhou .selo { border-color: transparent; background: var(--ouro-metal); color: #15120a; font-weight: 700; }
 .cartao.ganhou .setor, .cartao.ganhou .numero { color: var(--ouro-palido); }
@@ -186,13 +199,13 @@ main { flex: 1; min-height: 0; display: flex; overflow-x: clip; view-transition-
 
 /* O tamanho da letra e o número de colunas são calculados em js/app.js para caber todo mundo. */
 .grade { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--colunas, 3), 16em); grid-auto-rows: 4.3em; gap: .7em; place-content: safe center; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--ouro-escovado) transparent; }
-.grade button { width: 100%; height: 100%; padding: 0 .8em; display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: .6em; text-align: left; border: 1px solid rgba(200, 169, 106, .22); border-radius: .7em; background: var(--cartao); }
+.grade button { width: 100%; height: 100%; padding: 0 .8em; display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: .6em; text-align: left; border: 1px solid rgba(255, 255, 255, .11); border-radius: .7em; background: linear-gradient(160deg, #242429, #161619 60%); }
 .grade button:hover { border-color: var(--ouro); }
 .grade .numero { min-width: 1.5em; font-family: var(--titulo); color: var(--champanhe); font-variant-numeric: tabular-nums lining-nums; }
 .grade .monograma { width: 2.6em; height: 2.6em; border-width: 1px; box-shadow: none; }
 .grade .nome { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
 .grade .selo { display: block; font-size: .72em; font-weight: 700; letter-spacing: .08em; color: var(--ouro-claro); }
-.grade .ganhou button { border: 1.5px solid var(--ouro-claro); background: linear-gradient(165deg, #2e2614, #141317); }
+.grade .ganhou button { border: 1.5px solid rgba(245, 197, 24, .55); background: linear-gradient(160deg, #2e2915, #18181b 65%); }
 .grade .ganhou .numero { color: var(--ouro-palido); }
 .grade .ganhou .nome { -webkit-line-clamp: 2; }
 .aviso { text-align: center; color: var(--texto-suave); }
@@ -203,7 +216,7 @@ main { flex: 1; min-height: 0; display: flex; overflow-x: clip; view-transition-
 .ganhadores b { margin-right: .4rem; font-family: var(--titulo); font-weight: 400; color: var(--ouro-claro); }
 
 /* ---------- Controles ---------- */
-.pilula { flex: none; align-self: center; max-width: 96vw; margin: .8rem 0 1.1rem; padding: .35rem; display: flex; align-items: center; gap: .2rem; border: 1px solid var(--borda); border-radius: 999px; background: rgba(19, 19, 23, .92); box-shadow: 0 .6rem 2rem rgba(0, 0, 0, .5); will-change: transform; }
+.pilula { flex: none; align-self: center; max-width: 96vw; margin: .8rem 0 1.1rem; padding: .35rem; display: flex; align-items: center; gap: .2rem; border: 1px solid var(--borda); border-radius: 999px; background: rgba(19, 19, 23, .55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 .6rem 2rem rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06); will-change: transform; }
 .pilula button { padding: .55rem 1.2rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600; letter-spacing: .12em; white-space: nowrap; }
 .pilula button:hover { background: rgba(200, 169, 106, .12); color: var(--ouro-palido); }
 .pilula [aria-pressed="true"] { background: var(--ouro-metal) !important; color: #15120a !important; }
@@ -214,7 +227,7 @@ main { flex: 1; min-height: 0; display: flex; overflow-x: clip; view-transition-
 
 /* ---------- Janelas e efeitos ---------- */
 dialog { margin: auto; width: min(26rem, 90vw); padding: 1.6rem; border: 1px solid var(--borda-forte); border-radius: 1rem; background: var(--cartao); color: var(--texto); box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .7); }
-dialog::backdrop { background: rgba(4, 4, 6, .78); }
+dialog::backdrop { background: rgba(4, 4, 6, .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 dialog form { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .7rem; }
 dialog h2, dialog p { width: 100%; }
 dialog h2 { font-family: var(--titulo); font-size: 1.45rem; font-weight: 400; color: var(--ouro-palido); overflow-wrap: anywhere; }
@@ -236,6 +249,11 @@ dialog p { margin-bottom: .8rem; line-height: 1.45; }
     .subtitulo { letter-spacing: .25em; }
   .pilula { flex-wrap: wrap; justify-content: center; border-radius: 1.4rem; }
   .pontos { display: none; }
+}
+/* Navegador sem vidro fosco: volta ao fundo quase opaco. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pilula { background: rgba(19, 19, 23, .92); }
+  dialog::backdrop { background: rgba(4, 4, 6, .78); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

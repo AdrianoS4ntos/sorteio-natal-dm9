@@ -6,7 +6,7 @@ Apresentação dos participantes elegíveis para o evento de 22 de dezembro de 2
 
 O header (logo, data, som, engrenagem, tela cheia e total) aparece em todas. Só uma tela fica visível por vez, e a troca é feita por `irPara()` em `js/app.js`.
 
-1. **Capa** (`#tela-capa`): emblema "DM" com troféu de 9 vazado (formando DM9), título "SORTEIO FIM DE ANO" e subtítulo "DM9 • CELEBRAÇÃO 2026". Só avança se houver participantes. Com a lista vazia, mostra "Aguardando definição dos participantes pelo RH".
+1. **Capa** (`#tela-capa`): emblema "DM" com troféu de 9 vazado (formando DM9), título "SORTEIO FIM DE ANO" e subtítulo "DM9 • CELEBRAÇÃO 2026". Só avança se houver participantes. Com a lista vazia, o botão "INICIAR APRESENTAÇÃO" fica escondido e não aparece mensagem.
 2. **Carrossel 3D** (`#tela-carrossel`): um participante em foco e os vizinhos nas laterais. Só até 5 cartões existem na página por vez.
 3. **Ver todos** (`#tela-grade`): todos os participantes em uma tela, com busca e lista de ganhadores. Clicar em um cartão o abre no carrossel.
 
@@ -16,7 +16,7 @@ Embaralhar (`⇄ EMBARALHAR`, na barra do carrossel e na engrenagem): `embaralha
 
 Identidade visual: gala corporativa em preto e dourado (fundo `#08080A` a `#0D0D11`, cartões `#131317`, ouro `#D4AF37`, `#C8A96A`, `#F3C623` e `#B5944E`, texto `#F5F5F7`). Nada de elementos natalinos: sem pinheiro, neve, vermelho, gorro ou sininho. Confetes só em ouro, champanhe e prata. Fontes só locais: Bodoni MT nos títulos e números, Bahnschrift no texto, com alternativas do sistema.
 
-Desempenho: o painel precisa rodar em PCs com placa de vídeo antiga. Anime só `transform` e `opacity`, e não ponha degradês grandes no `body`.
+Desempenho: o painel precisa rodar em PCs com placa de vídeo antiga. Anime só `transform` e `opacity`, e não ponha degradês grandes no `body`. Exceções conscientes: o spotlight e a inclinação do cartão central só reagem com o mouse sobre ele (desligados com "reduzir movimento"), e o vidro fosco (`backdrop-filter`) fica só na barra de controles e no fundo do modal.
 
 ## Dinâmica
 

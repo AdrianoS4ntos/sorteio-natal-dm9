@@ -189,7 +189,6 @@
 
     const total = participantes.length;
     $("total").textContent = `TOTAL: ${total} ${total === 1 ? "PARTICIPANTE" : "PARTICIPANTES"}`;
-    $("espera").hidden = total > 0;
     $("iniciar").hidden = total === 0;
     document.querySelector(".pilula .embaralhar").hidden = total < 2;
     montarGrade();
@@ -227,6 +226,44 @@
     return cartao;
   }
 
+  // Luz e inclinação discreta (até 3°) do cartão central seguindo o mouse. Fica desligado com "reduzir movimento".
+  let inclinado = null;
+  let quadro = 0;
+  function soltar(cartao) {
+    if (!cartao) return;
+    cartao.classList.remove("inclinado");
+    cartao.style.rotate = "";
+    if (inclinado === cartao) inclinado = null;
+  }
+  if (!poucoMovimento) {
+    $("tela-carrossel").addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const cartao = e.target.closest('.cartao[data-pos="0"]');
+      if (cartao !== inclinado) soltar(inclinado);
+      cancelAnimationFrame(quadro);
+      if (!cartao) return;
+      inclinado = cartao;
+      quadro = requestAnimationFrame(() => {
+        if (inclinado !== cartao) return;
+        const caixa = cartao.getBoundingClientRect();
+        const x = Math.min(Math.max((e.clientX - caixa.left) / caixa.width, 0), 1);
+        const y = Math.min(Math.max((e.clientY - caixa.top) / caixa.height, 0), 1);
+        const giroX = (0.5 - y) * 6;
+        const giroY = (x - 0.5) * 6;
+        cartao.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+        cartao.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        cartao.style.setProperty("--px", ((x - 0.5) * 2).toFixed(3));
+        const angulo = Math.hypot(giroX, giroY);
+        cartao.style.rotate = angulo < 0.01 ? "0deg" : `${giroX.toFixed(3)} ${giroY.toFixed(3)} 0 ${angulo.toFixed(2)}deg`;
+        cartao.classList.add("inclinado");
+      });
+    });
+    $("tela-carrossel").addEventListener("pointerleave", () => {
+      cancelAnimationFrame(quadro);
+      soltar(inclinado);
+    });
+  }
+
   // Mantém na tela só o cartão central e dois de cada lado. Os mais distantes ficam invisíveis, prontos para entrar.
   function mostrarCarrossel() {
     const total = participantes.length;
@@ -253,6 +290,7 @@
       cartao.ariaHidden = posicao === 0 ? null : "true";
       cartao.title = posicao !== 0 ? "" : ganhou ? "Clique para desfazer a marcação" : "Clique para marcar como ganhador";
       cartao.classList.toggle("ganhou", ganhou);
+      if (posicao !== 0) soltar(cartao);
       cartao.querySelector(".selo").textContent = ganhou ? seloGanhador(participantes[i]) : "PARTICIPANTE ELEGÍVEL";
     }
 
@@ -610,6 +648,7 @@
   mostrarSom();
 
   if (!listaArquivo) {
+    $("espera").hidden = false;
     $("espera").textContent =
       "Não foi possível ler js/participantes.js. Confira se há aspas, chaves ou vírgulas faltando.";
   }
